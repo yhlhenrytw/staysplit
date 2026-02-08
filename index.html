@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StaySplit — Split lodging costs fairly</title>
+  <meta name="description" content="Split lodging costs when people stay different nights. No login. Works offline. Data stays in your browser." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">SS</div>
+      <div>
+        <div class="name">StaySplit</div>
+        <div class="tag">Split lodging costs fairly (different nights, optional fixed fees)</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnShare" class="btn ghost" type="button">Share link</button>
+      <button id="btnReset" class="btn danger" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Trip nights</h2>
+      <div class="row">
+        <label class="field">
+          <span>Check-in</span>
+          <input id="checkIn" type="date" />
+        </label>
+        <label class="field">
+          <span>Check-out</span>
+          <input id="checkOut" type="date" />
+        </label>
+        <div class="field">
+          <span>Nights</span>
+          <div id="nightsCount" class="pill">0</div>
+        </div>
+      </div>
+      <p class="hint">Tip: nights are each calendar day from check-in (inclusive) to check-out (exclusive).</p>
+    </section>
+
+    <section class="card">
+      <h2>2) Costs</h2>
+      <div class="row">
+        <label class="field">
+          <span>Currency</span>
+          <input id="currency" type="text" value="$" maxlength="4" />
+        </label>
+        <label class="field grow">
+          <span>Nightly total (for all nights)</span>
+          <input id="nightlyTotal" type="number" min="0" step="0.01" placeholder="e.g. 780" />
+        </label>
+        <label class="field grow">
+          <span>Fixed fee (cleaning, etc.)</span>
+          <input id="fixedFee" type="number" min="0" step="0.01" placeholder="e.g. 120" />
+        </label>
+      </div>
+      <div class="row">
+        <label class="field">
+          <span>Rounding</span>
+          <select id="rounding">
+            <option value="0.01">Cents</option>
+            <option value="0.1">Tenth</option>
+            <option value="1">Whole</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Fixed fee split</span>
+          <select id="fixedSplit">
+            <option value="person">By people (each guest who stayed ≥1 night)</option>
+            <option value="nights">By nights (guest-nights)</option>
+          </select>
+        </label>
+        <div class="field grow">
+          <span>Notes</span>
+          <div class="pill">No accounts. Saved locally.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3) People</h2>
+      <div class="row">
+        <label class="field grow">
+          <span>Name</span>
+          <input id="newPersonName" type="text" placeholder="e.g. Alex" />
+        </label>
+        <button id="btnAddPerson" class="btn" type="button">Add person</button>
+      </div>
+      <div id="people" class="people"></div>
+      <p class="hint">Optional: set a room weight if someone has a bigger room (e.g. 1.3) or sofa bed (e.g. 0.8).</p>
+    </section>
+
+    <section class="card full">
+      <h2>4) Who stayed which night</h2>
+      <div class="matrixWrap">
+        <table id="matrix" class="matrix"></table>
+      </div>
+      <div class="row">
+        <button id="btnAllAll" class="btn ghost" type="button">Everyone, all nights</button>
+        <button id="btnClearAll" class="btn ghost" type="button">Clear all</button>
+        <div class="spacer"></div>
+        <button id="btnCalc" class="btn" type="button">Calculate</button>
+      </div>
+      <div id="errors" class="errors"></div>
+    </section>
+
+    <section class="card full">
+      <h2>5) Results</h2>
+      <div id="results" class="results empty">Enter dates + costs + people, then click Calculate.</div>
+      <div class="row">
+        <button id="btnCopy" class="btn ghost" type="button" disabled>Copy summary</button>
+      </div>
+    </section>
+
+    <section class="card full">
+      <h2>Pain point evidence (public links)</h2>
+      <ul class="links">
+        <li>Reddit discussion: splitting Airbnb cost <a href="https://www.reddit.com/r/weddingplanning/comments/1kyc0gd/how_to_split_the_airbnb_cost/" target="_blank" rel="noreferrer">link</a></li>
+        <li>Reddit: arguments about uneven stays <a href="https://www.reddit.com/r/AmItheButtface/comments/1j00ok6/aitbf_for_splitting_the_cost_of_an_airbnb_stay/" target="_blank" rel="noreferrer">link</a></li>
+      </ul>
+      <p class="hint">These links explain the real-world friction. This app keeps your data in your browser.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Built for GitHub Pages · <span id="ver"></span></footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
